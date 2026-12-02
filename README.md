@@ -1,12 +1,12 @@
 # mobile-ci-cd-blueprint
 
-Reusable GitHub Actions workflows copied from flagship repositories after their checks passed on this machine on 23 October 2026. GitHub has not executed these workflows yet, so this README has no status badge.
+Reusable GitHub Actions workflows for Flutter, Dart and Android projects, taken from the CI of the sibling repositories. They have not run as reusable workflows on GitHub yet, so there is no status badge.
 
 Nothing here publishes a package, an APK, or a release. Every workflow sets `permissions: contents: read`. Caching comes from `subosito/flutter-action` (`cache: true`) and `gradle/actions/setup-gradle`.
 
 ## Workflows
 
-| File | Copied from | What it runs |
+| File | Based on | What it runs |
 | --- | --- | --- |
 | `flutter-app.yml` | `flutter-architecture-blueprint` | `flutter pub get`, optional `flutter gen-l10n` plus `git diff --exit-code -- lib/l10n`, `dart format`, `flutter analyze`, `flutter test` |
 | `dart-package.yml` | `dart-api-toolkit` and `flutter-pagination-toolkit` | `dart pub get`, format, analyze, test, `dart run example/main.dart` |
@@ -18,7 +18,7 @@ The Android app workflow's `assembleDebug` is the build check. It does not sign 
 
 ## Callers
 
-Pin a commit once this repository is public. Example for the Flutter showcase, with localization checked:
+Pin the caller to a commit SHA. Example for the Flutter showcase, with localization checked:
 
 ```yaml
 name: CI
@@ -75,7 +75,7 @@ jobs:
     uses: Sayed-Shalan/mobile-ci-cd-blueprint/.github/workflows/dependency-review.yml@<commit>
 ```
 
-The flagship repositories keep their own `.github/workflows/ci.yml`. Those files are the ones that were run locally. Switching them to `uses:` waits until this repository is public and a caller run has passed.
+The sibling repositories keep their own `.github/workflows/ci.yml`. Switching them to `uses:` waits until a caller run has passed.
 
 ## License
 
