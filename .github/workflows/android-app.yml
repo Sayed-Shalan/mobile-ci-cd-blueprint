@@ -24,8 +24,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
-      - name: Install compile SDK
-        run: sdkmanager "${{ inputs.compile-sdk-package }}"
+      - name: Accept SDK licenses and install compile SDK
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "${{ inputs.compile-sdk-package }}"
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew test lintDebug assembleDebug --stacktrace

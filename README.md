@@ -10,7 +10,7 @@ Nothing here publishes a package, an APK, or a release. Every workflow sets `per
 | --- | --- | --- |
 | `flutter-app.yml` | `flutter-architecture-blueprint` | `flutter pub get`, optional `flutter gen-l10n` plus `git diff --exit-code -- lib/l10n`, `dart format`, `flutter analyze`, `flutter test` |
 | `dart-package.yml` | `dart-api-toolkit` and `flutter-pagination-toolkit` | `dart pub get`, format, analyze, test, `dart run example/main.dart` |
-| `android-app.yml` | `android-architecture-blueprint` | JDK 17, Android SDK, `sdkmanager` for the compile SDK, `./gradlew test lintDebug assembleDebug` |
+| `android-app.yml` | `android-architecture-blueprint` | JDK 17, license acceptance and `sdkmanager` for the compile SDK on the preinstalled runner SDK, `./gradlew test lintDebug assembleDebug` |
 | `android-jvm.yml` | `android-concurrency-lab` | JDK 17, `./gradlew test` |
 | `dependency-review.yml` | GitHub `dependency-review-action` | Pull requests only. Needs the dependency graph enabled. |
 
